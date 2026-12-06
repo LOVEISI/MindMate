@@ -57,7 +57,7 @@ flowchart LR
 ### 1. 配置环境变量
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/LOVEISI/MindMate.git
 cd mindmate
 cp .env.example .env
 ```
