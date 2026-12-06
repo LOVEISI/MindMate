@@ -1,0 +1,7 @@
+# MindMate core server runs out-of-the-box using Python 3.9+ standard library!
+# Zero mandatory third-party packages are required for local deterministic RAG + ethics mode
+# or OpenAI-compatible API mode (uses stdlib urllib.request).
+#
+# Optional packages for development / HTTP testing:
+httpx>=0.23.0
+python-dotenv>=1.0.0
