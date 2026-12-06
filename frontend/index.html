@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindMate · 陪你理清思绪，也陪你走向现实生活</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("mindmate_theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Single 56px Quiet Editorial Header -->
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img src="logo.svg" alt="MindMate" class="brand-logo" width="26" height="26" />
+        <span class="brand-title">MindMate</span>
+      </div>
+
+      <!-- 2 Consumer-Focused Views -->
+      <nav class="main-tabs" role="tablist" aria-label="MindMate 主导航">
+        <button id="tab-btn-chat" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-chat" data-tab="chat">
+          <span>聊一聊</span>
+        </button>
+        <button id="tab-btn-reading" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-reading" data-tab="reading">
+          <span>每周精选</span>
+        </button>
+      </nav>
+
+      <!-- Quiet Consumer Controls -->
+      <div class="header-controls">
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          class="header-icon-btn"
+          aria-label="切换深夜暖墨模式"
+          title="切换夜间护眼 / 日间纸感模式"
+        >
+          <svg class="btn-icon icon-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.2 9.9A5.5 5.5 0 016.1 2.8a5.5 5.5 0 107.1 7.1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <svg class="btn-icon icon-sun hidden" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.8" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8 1.6v1.3M8 13.1v1.3M1.6 8h1.3M13.1 8h1.3M3.5 3.5l.9.9M11.6 11.6l.9.9M12.5 3.5l-.9.9M4.4 11.6l-.9.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="btn-label-desktop" id="theme-toggle-label">夜间</span>
+        </button>
+
+        <div class="popover-anchor">
+          <button
+            id="btn-privacy-popover"
+            type="button"
+            class="header-icon-btn"
+            aria-expanded="false"
+            aria-controls="privacy-popover"
+            title="隐私保护设置"
+          >
+            <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.8L13 3.7v3.8c0 3.2-2.1 5.6-5 6.7-2.9-1.1-5-3.5-5-6.7V3.7L8 1.8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M5.8 8l1.5 1.5 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="btn-label-desktop">隐私</span>
+          </button>
+
+          <!-- Clean Privacy Settings Popover -->
+          <div id="privacy-popover" class="privacy-popover hidden" role="dialog" aria-label="隐私保护设置">
+            <div class="popover-title">隐私保护</div>
+            <label class="popover-toggle-row" for="toggle-mask-pii">
+              <div class="popover-toggle-info">
+                <strong>自动隐藏敏感信息</strong>
+                <span>发送前自动遮蔽手机号、学号、邮箱、微信号与身份证号</span>
+              </div>
+              <span class="switch-control">
+                <input type="checkbox" id="toggle-mask-pii" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+            <label class="popover-toggle-row" for="toggle-ephemeral">
+              <div class="popover-toggle-info">
+                <strong>无痕对话</strong>
+                <span>对话仅保存在当前页面内存，关闭或清空后即彻底消失</span>
+              </div>
+              <span class="switch-control">
+                <input type="checkbox" id="toggle-ephemeral" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+            <p class="popover-footnote">你的倾诉内容仅用于当下回应，绝不用于公开专栏或任何内容生产。</p>
+          </div>
+        </div>
+
+        <button id="btn-about-modal" type="button" class="header-icon-btn" title="关于 MindMate 与心理援助热线">
+          <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8 7.2v3.6M8 5.2h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="btn-label-desktop">关于</span>
+        </button>
+
+        <button id="btn-clear-session" type="button" class="header-primary-ghost" title="清空当前记录，开启一段新对话">
+          <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>新对话</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- =================================================================== -->
+    <!-- VIEW 1: 聊一聊 (Pure Single-Column Centered Conversation)             -->
+    <!-- =================================================================== -->
+    <section id="panel-chat" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-chat">
+      <div class="chat-shell">
+        <!-- Gentle Duration Reminder Banner (Only shown at >=4 turns) -->
+        <div id="duration-reminder-banner" class="duration-banner hidden" role="status">
+          <div class="duration-banner-inner">
+            <svg class="duration-svg" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9 5.2v4.1l2.7 1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <p id="duration-reminder-text" class="duration-banner-text">
+              我们已经聊了一会儿啦。不妨暂时放下屏幕喝杯温水，或者出门透透气，按自己的节奏回到真实生活。
+            </p>
+            <button id="btn-dismiss-duration" type="button" class="btn-icon-close" aria-label="收起提示">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Centered Scrollable Conversation Canvas -->
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+          <!-- Warm Everyday Welcome Screen -->
+          <div id="welcome-screen" class="welcome-screen">
+            <div class="welcome-emblem" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                <path d="M5 22C8.8 15.5 12.4 12.5 16 12.5C19.6 12.5 23.2 15.5 27 22" stroke="#C96442" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="16" cy="8.2" r="2.2" fill="#D97757"/>
+              </svg>
+            </div>
+            <h1 id="welcome-greeting" class="welcome-serif-heading">今天有什么想聊的？</h1>
+            <p class="welcome-lead">
+              无论是学业压力、宿舍相处的小困扰，还是突然涌上来的孤单，都可以在这里慢慢说说。
+              <br />
+              我陪你理清思绪，也陪你找到走向身边人的勇气。
+            </p>
+
+            <!-- 4 Everyday Student Prompt Cards with 1.5px Line Icons -->
+            <div class="starter-grid" aria-label="日常话题灵感">
+              <button type="button" class="starter-card" data-prompt="最近实验室科研压力好大，大家好像都有自己的小圈子，每天回宿舍一个人待着觉得特别孤独，也不知道怎么跟同学开口……">
+                <span class="starter-icon" aria-hidden="true">
+                  <svg viewBox="0 0 18 18" fill="none">
+                    <path d="M9 13.8c3.6 0 6.5-2.3 6.5-5.2S12.6 3.4 9 3.4 2.5 5.7 2.5 8.6c0 1.3.6 2.5 1.6 3.4L3 14.8l3.1-.9c.9.2 1.9.3 2.9-.1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="starter-body">
+                  <span class="starter-title">觉得融不进身边的小圈子</span>
+                  <span class="starter-desc">在实验室或班级里有点孤单，不知道怎么自然开口</span>
+                </span>
+              </button>
+
+              <button type="button" class="starter-card" data-prompt="室友最近经常深夜还在打游戏外放，我第二天有早八实在睡不好，但又怕直接说会伤了宿舍和气，不知道怎么沟通比较合适……">
+                <span class="starter-icon" aria-hidden="true">
+                  <svg viewBox="0 0 18 18" fill="none">
+                    <path d="M3 10.5V7.2a6 6 0 0112 0v3.3M3 10.5a2 2 0 002 2h.8v-4H5a2 2 0 00-2 2zm12 0a2 2 0 01-2 2h-.8v-4h.8a2 2 0 012 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="starter-body">
+                  <span class="starter-title">和室友作息有点不太合拍</span>
+                  <span class="starter-desc">想温和地表达睡眠边界，又不想把气氛弄僵</span>
+                </span>
+              </button>
+
+              <button type="button" class="starter-card" data-prompt="最近课程论文和未来去向的压力好大，感觉整个人都透不过气，很想找个人听我倾诉一下……">
+                <span class="starter-icon" aria-hidden="true">
+                  <svg viewBox="0 0 18 18" fill="none">
+                    <path d="M3.2 4.2h4.4c1 0 1.4.6 1.4 1.4v8.8c0-.7-.6-1.2-1.4-1.2H3.2V4.2zm11.6 0h-4.4c-1 0-1.4.6-1.4 1.4v8.8c0-.7.6-1.2 1.4-1.2h4.4V4.2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="starter-body">
+                  <span class="starter-title">学业和未来压力有点喘不过气</span>
+                  <span class="starter-desc">卡在论文、绩点或选择里，想先找个安静的地方缓一缓</span>
+                </span>
+              </button>
+
+              <button type="button" class="starter-card" data-prompt="这周末社团聚餐我真不想去，我就想自己在图书馆静一静充电">
+                <span class="starter-icon" aria-hidden="true">
+                  <svg viewBox="0 0 18 18" fill="none">
+                    <path d="M13.8 10.7A5.3 5.3 0 017.3 4.2a5.3 5.3 0 106.5 6.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="starter-body">
+                  <span class="starter-title">这周末只想一个人去图书馆静一静</span>
+                  <span class="starter-desc">社交电量耗尽，想安心享受一段不被打扰的独处时光</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Scroll-to-Bottom Button -->
+        <div class="scroll-bottom-wrap">
+          <button id="btn-scroll-bottom" type="button" class="btn-scroll-bottom hidden" aria-label="回到底部">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+              <path d="M8 3.2v9.6M8 12.8L4.2 9M8 12.8L11.8 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>回到底部</span>
+          </button>
+        </div>
+
+        <!-- Bottom Floating Composer Dock -->
+        <div class="composer-dock">
+          <form id="chat-form" class="chat-composer" autocomplete="off">
+            <div class="composer-card">
+              <label for="chat-input" class="sr-only">输入你想聊的内容</label>
+              <textarea
+                id="chat-input"
+                rows="1"
+                placeholder="说说你此刻的感受或困扰（Enter 发送，Shift + Enter 换行）…"
+              ></textarea>
+              <div class="composer-bar-bottom">
+                <span id="composer-privacy-hint" class="composer-meta-hint">无痕对话 · 敏感信息自动隐藏</span>
+                <button id="btn-send-chat" type="submit" class="btn-send-primary" disabled aria-label="发送消息">
+                  <span>发送</span>
+                  <svg viewBox="0 0 16 16" fill="none" class="send-svg" aria-hidden="true">
+                    <path d="M8 12.8V3.2M8 3.2L4.2 7M8 3.2L11.8 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <p class="composer-quiet-caption">
+              MindMate 仅作日常情绪陪伴，不替代专业心理咨询 · 24 小时心理援助热线 <strong>12356</strong>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: 每周精选 (Pure C-End Curated Reading Column)                -->
+    <!-- =================================================================== -->
+    <section id="panel-reading" class="tab-panel reading-page" role="tabpanel" aria-labelledby="tab-btn-reading" hidden>
+      <div class="reading-container">
+        <header class="reading-header">
+          <span class="reading-eyebrow">WEEKLY JOURNAL</span>
+          <h1 class="reading-serif-title">每周精选</h1>
+          <p class="reading-subtitle">
+            精选经原典校勘的历史人物故事、实用校园沟通建议与温柔的现实行动倡议，陪你在忙碌的学期里慢慢读、慢慢走。
+          </p>
+        </header>
+
+        <div id="reading-articles-grid" class="reading-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div id="article-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
+    <div class="modal-card modal-reader">
+      <button id="btn-close-article-modal" type="button" class="modal-close-btn" aria-label="关闭阅读弹窗">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div id="modal-article-cover-wrap" class="modal-cover-wrap hidden">
+        <img id="modal-article-cover" src="" alt="" class="modal-cover-img" />
+      </div>
+      <div id="modal-article-meta" class="modal-article-meta"></div>
+      <h2 id="modal-article-title" class="modal-article-title"></h2>
+      <p id="modal-article-summary" class="modal-article-summary"></p>
+      <div id="modal-article-body" class="modal-article-body"></div>
+      <details id="modal-article-sources-wrap" class="modal-sources-details">
+        <summary>参考原典与资料来源</summary>
+        <ul id="modal-article-sources" class="modal-sources-list"></ul>
+      </details>
+      <div class="modal-reader-cta">
+        <button id="btn-discuss-article" type="button" class="btn-discuss-article">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M8 12.8c3.2 0 5.8-2 5.8-4.5S11.2 3.8 8 3.8 2.2 5.8 2.2 8.3c0 1.1.5 2.2 1.4 3l-.9 2.3 2.7-.8c.8.2 1.7.2 2.6 0z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <span>带着这篇去聊一聊</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About & Helpline Modal -->
+  <div id="about-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-about-title">
+    <div class="modal-card modal-about">
+      <button id="btn-close-about-modal" type="button" class="modal-close-btn" aria-label="关闭关于弹窗">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="about-header">
+        <img src="logo.svg" alt="" width="28" height="28" />
+        <div>
+          <h2 id="modal-about-title" class="about-title">关于 MindMate</h2>
+          <p class="about-tagline">让 AI 成为连接现实生活的桥梁，而不是现实关系的替代品。</p>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <h3>我们如何陪伴你</h3>
+        <p>MindMate 面向高校大学生提供温和、克制的日常情绪倾听。当你感到孤单或不知道怎么跟身边人开口时，我们会从核验过的历史人文故事中为你寻找共鸣，并提供自然无压力的沟通参考与小步行动——当然，今天只想静一静休息也完全没问题。</p>
+      </div>
+
+      <div class="about-section">
+        <h3>隐私与定位说明</h3>
+        <ul>
+          <li><strong>非医疗定位：</strong>MindMate 仅作日常情绪支持与交流参考，不提供心理疾病诊断或医疗建议。</li>
+          <li><strong>敏感信息与无痕：</strong>默认开启学号、手机号等敏感信息自动遮蔽，对话仅保存在当前页面内存，随时可点右上角「新对话」彻底清除。</li>
+        </ul>
+      </div>
+
+      <div class="about-helpline-box">
+        <div class="about-helpline-title">如果你正经历难以承受的痛苦</div>
+        <p>请不要独自扛着，现实世界里一直有人愿意认真接住你：</p>
+        <div class="about-helpline-items">
+          <div><strong>全国统一心理援助热线：</strong><span class="mono-num">12356</span>（24 小时公益倾听）</div>
+          <div><strong>希望 24 热线：</strong><span class="mono-num">400-161-9995</span>（生命危机干预专线）</div>
+          <div><strong>校内支持：</strong>所在高校心理发展指导中心值班室、院系辅导员，或身边信任的同学与家人</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist Editorial Toast -->
+  <div id="app-toast" class="app-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
